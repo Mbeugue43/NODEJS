@@ -1,24 +1,24 @@
-let nodemailer = require('nodemailer');
+const nodemailer = require("nodemailer");
 
 let transporter = nodemailer.createTransport({
-  service: 'gmail',
+  service: "gmail",
   auth: {
-    user: 'youremail@gmail.com',
-    pass: 'yourpassword'
+    user: "sow@gmail.com",
+    pass: "MOT_DE_PASSE_APPLICATION"
   }
 });
 
 let mailOptions = {
-  from: 'youremail@gmail.com',
-  to: 'myfriend@yahoo.com',
-  subject: 'Sending Email using Node.js',
-  text: 'That was easy!'
+  from: "sow@gmail.com",
+  to: "dieng@yahoo.com",
+  subject: "Sending Email using Node.js",
+  text: "That was easy!"
 };
 
-transporter.sendMail(mailOptions, function(error, info){
+transporter.sendMail(mailOptions, (error, info) => {
   if (error) {
-    console.log(error);
+    console.log("Erreur :", error);
   } else {
-    console.log('Email sent: ' + info.response);
+    console.log("Email envoyé :", info.response);
   }
 });
